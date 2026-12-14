@@ -1,6 +1,6 @@
-﻿bf3eb3b43362b955ef62cdba90efc1c58cee0dc4b0951fd0fdb70282e062c778  tarung-derajat_1.0.0_amd64.deb
-af98295383532e3c6057b5bd27e7d0b165cf0d3338b1324a5c94c7bb2ac8e76d  TarungDerajat-1.0.0-linux-x64.tar.gz
-161a4223680c41eba061a060dc50fce8dad2ae9b5a0b324805f60df369208845  TarungDerajat-1.0.0-macos-arm64.tar.gz
-ebf04df91426794a59292325e48a79036637541c806f87894ce0539ca0db16a0  TarungDerajat-1.0.0-macos-x64.tar.gz
-ffc8702d4ec3ae0c12399e3b2152f32f8987344783e1991b0fac194fff5fed7f  TarungDerajat-1.0.0-win-x64-portable.zip
-06920cad4de446b3b23147a90b9f902995b02dbfec9af35f0731330ed66390be  TarungDerajat-1.0.0-win-x64-Setup.msi
+﻿7fd833a31c4ad663721220a2d5475d726a4076f0f621c84dee1d8e578203ef5d  tarung-derajat_1.0.0_amd64.deb
+b5097db10c7476ff361ced9d9b82644ee083462a32d00303bc82fb0fab82c7ed  TarungDerajat-1.0.0-linux-x64.tar.gz
+138b805d94c076e14f6d30adde565cb9291aa0618a365b44510ecf33b17e38cd  TarungDerajat-1.0.0-macos-arm64.tar.gz
+8ca03b5ad35ab0a7b4586496bd230fc5acb02141e2549eee5d2b2b0747f9be5b  TarungDerajat-1.0.0-macos-x64.tar.gz
+a7e66e3430d475f9d0d8bcb1f987480d4928807737d0bd16b74a035084b254ee  TarungDerajat-1.0.0-win-x64-portable.zip
+1013542ff459f5965e71df93576bc3c35ecab6480c3f7405cf5bbac9404e2715  TarungDerajat-1.0.0-win-x64-Setup.msi
