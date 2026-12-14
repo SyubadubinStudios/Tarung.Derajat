@@ -119,7 +119,7 @@ public sealed class StageAndCombatRenderer
 
     public void DrawLiveMenuBackdrop(SpriteBatch batch, Texture2D framebuffer, Camera2D camera, AssetRegistry assets, int width, int height, HeroId showcaseHero)
     {
-        var bg = assets.GetCutscene("opening_heroes_assemble") ?? assets.GetBackground("ch01_jakarta_alley");
+        var bg = assets.GetCutscene("title_backdrop") ?? assets.GetCutscene("opening_heroes_assemble") ?? assets.GetBackground("ch01_jakarta_alley");
         float driftX = MathF.Sin(_clock * 0.28f) * 18f;
         if (bg != null)
         {

@@ -54,6 +54,7 @@ public sealed class AssetRegistry
         LoadScaledImage(_cutscenes, "opening_geger_jagat", Path.Combine(AssetsRoot, "cutscenes", "opening_geger_jagat.png"), 960, 540);
         LoadScaledImage(_cutscenes, "opening_lingkar_hitam", Path.Combine(AssetsRoot, "cutscenes", "opening_lingkar_hitam.png"), 960, 540);
         LoadScaledImage(_cutscenes, "opening_heroes_assemble", Path.Combine(AssetsRoot, "cutscenes", "opening_heroes_assemble.png"), 960, 540);
+        LoadScaledImage(_cutscenes, "title_backdrop", Path.Combine(AssetsRoot, "cutscenes", "title_backdrop.png"), 960, 540);
 
         string[] bgKeys =
         [

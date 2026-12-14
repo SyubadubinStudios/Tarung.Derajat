@@ -51,7 +51,7 @@ public static class StoryScriptDatabase
                 "Behind the chaos stands the shadow syndicate LINGKAR HITAM NUSANTARA. Its leader, Sang Mahajago, hunts the 12 Ultimate Pusaka relics to tear down the boundary between mortal and spirit realms."),
             5.8f, 0xFFE8AA3D, true, true),
 
-        new("opening_heroes_assemble", "Bang Jali", "jali",
+        new("opening_heroes_assemble", "Bang Jali", null,
             new("BABAK III — EMPAT JAGOAN BERSATU", "ACT III — FOUR CHAMPIONS RISE"),
             new("Namun Nusantara tak tinggal diam. Dari gang sempit Jakarta, panggung tari Jogja, ruang lab Bandung, hingga warung jamu Jawa Tengah—empat petarung tak terduga melangkah maju. Bang Jali: \"Lu jual, gue borong!\"",
                 "Yet Nusantara will not fall quietly. From Jakarta alleys, Yogyakarta dance halls, Bandung engineering labs, and a Central Java jamu stall—four unlikely champions step forward. Bang Jali: \"You deal it, I'll buy the whole lot!\""),
