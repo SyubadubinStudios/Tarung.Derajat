@@ -424,3 +424,10 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
+
+# Track release documentation & SHA-256 checksums on GitHub while ignoring large installer binaries
+!release/
+release/*
+!release/README.md
+!release/SHA256SUMS.txt
+
