@@ -1,0 +1,137 @@
+{
+  "kind": "sprite-gen-slice-sheet",
+  "version": 1,
+  "sheet": "enemy_siluman_sheet.png",
+  "grid": [
+    4,
+    1
+  ],
+  "canvas": {
+    "w": 256,
+    "h": 256
+  },
+  "baseline_y": 244.0,
+  "target_height": 180.0,
+  "scale": "sheet",
+  "fit": "contain",
+  "factor": 0.2975206611570248,
+  "factor_from": {
+    "rule": "target_height",
+    "cell": "idle"
+  },
+  "alpha_cleanup": "alpha-cleanup.json",
+  "cells": [
+    {
+      "name": "idle",
+      "file": "idle.png",
+      "factor": 0.2975206611570248,
+      "factor_from": "target_height",
+      "subject": {
+        "sheet": {
+          "w": 284,
+          "h": 605
+        },
+        "canvas": {
+          "w": 84,
+          "h": 180
+        }
+      },
+      "box": {
+        "x": 86,
+        "y": 64,
+        "w": 93,
+        "h": 180
+      },
+      "anchor": [
+        128.327,
+        244.0
+      ],
+      "clipped_px": 0,
+      "parts": 2
+    },
+    {
+      "name": "walk",
+      "file": "walk.png",
+      "factor": 0.2975206611570248,
+      "factor_from": "target_height",
+      "subject": {
+        "sheet": {
+          "w": 421,
+          "h": 468
+        },
+        "canvas": {
+          "w": 125,
+          "h": 139
+        }
+      },
+      "box": {
+        "x": 66,
+        "y": 105,
+        "w": 125,
+        "h": 139
+      },
+      "anchor": [
+        128.5,
+        244.0
+      ],
+      "clipped_px": 0,
+      "parts": 2
+    },
+    {
+      "name": "attack",
+      "file": "attack.png",
+      "factor": 0.2975206611570248,
+      "factor_from": "target_height",
+      "subject": {
+        "sheet": {
+          "w": 517,
+          "h": 487
+        },
+        "canvas": {
+          "w": 154,
+          "h": 145
+        }
+      },
+      "box": {
+        "x": 51,
+        "y": 99,
+        "w": 154,
+        "h": 145
+      },
+      "anchor": [
+        128.0,
+        244.0
+      ],
+      "clipped_px": 0,
+      "parts": 4
+    },
+    {
+      "name": "special",
+      "file": "special.png",
+      "factor": 0.2975206611570248,
+      "factor_from": "target_height",
+      "subject": {
+        "sheet": {
+          "w": 296,
+          "h": 530
+        },
+        "canvas": {
+          "w": 88,
+          "h": 158
+        }
+      },
+      "box": {
+        "x": 72,
+        "y": 78,
+        "w": 100,
+        "h": 166
+      },
+      "anchor": [
+        128.083,
+        244.0
+      ],
+      "clipped_px": 0,
+      "parts": 15
+    }
+  ]
+}

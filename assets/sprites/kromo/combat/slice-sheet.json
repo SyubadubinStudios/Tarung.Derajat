@@ -1,0 +1,137 @@
+{
+  "kind": "sprite-gen-slice-sheet",
+  "version": 1,
+  "sheet": "combat_kromo_sheet.png",
+  "grid": [
+    4,
+    1
+  ],
+  "canvas": {
+    "w": 256,
+    "h": 256
+  },
+  "baseline_y": 244.0,
+  "target_height": 176.0,
+  "scale": "sheet",
+  "fit": "contain",
+  "factor": 0.3534136546184739,
+  "factor_from": {
+    "rule": "target_height",
+    "cell": "jump"
+  },
+  "alpha_cleanup": "alpha-cleanup.json",
+  "cells": [
+    {
+      "name": "heavy",
+      "file": "heavy.png",
+      "factor": 0.3534136546184739,
+      "factor_from": "target_height",
+      "subject": {
+        "sheet": {
+          "w": 486,
+          "h": 385
+        },
+        "canvas": {
+          "w": 172,
+          "h": 136
+        }
+      },
+      "box": {
+        "x": 42,
+        "y": 108,
+        "w": 172,
+        "h": 136
+      },
+      "anchor": [
+        128.0,
+        244.0
+      ],
+      "clipped_px": 0,
+      "parts": 7
+    },
+    {
+      "name": "jump",
+      "file": "jump.png",
+      "factor": 0.3534136546184739,
+      "factor_from": "target_height",
+      "subject": {
+        "sheet": {
+          "w": 375,
+          "h": 498
+        },
+        "canvas": {
+          "w": 133,
+          "h": 176
+        }
+      },
+      "box": {
+        "x": 62,
+        "y": 68,
+        "w": 133,
+        "h": 176
+      },
+      "anchor": [
+        128.5,
+        244.0
+      ],
+      "clipped_px": 0,
+      "parts": 1
+    },
+    {
+      "name": "block",
+      "file": "block.png",
+      "factor": 0.3534136546184739,
+      "factor_from": "target_height",
+      "subject": {
+        "sheet": {
+          "w": 401,
+          "h": 454
+        },
+        "canvas": {
+          "w": 142,
+          "h": 160
+        }
+      },
+      "box": {
+        "x": 57,
+        "y": 84,
+        "w": 142,
+        "h": 160
+      },
+      "anchor": [
+        128.0,
+        244.0
+      ],
+      "clipped_px": 0,
+      "parts": 7
+    },
+    {
+      "name": "hurt",
+      "file": "hurt.png",
+      "factor": 0.3534136546184739,
+      "factor_from": "target_height",
+      "subject": {
+        "sheet": {
+          "w": 326,
+          "h": 482
+        },
+        "canvas": {
+          "w": 115,
+          "h": 170
+        }
+      },
+      "box": {
+        "x": 71,
+        "y": 74,
+        "w": 115,
+        "h": 170
+      },
+      "anchor": [
+        128.5,
+        244.0
+      ],
+      "clipped_px": 0,
+      "parts": 1
+    }
+  ]
+}

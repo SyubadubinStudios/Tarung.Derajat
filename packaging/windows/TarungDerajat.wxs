@@ -1,0 +1,49 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="Tarung Derajat - Legenda Jagoan Nusantara"
+           Manufacturer="Syubadubin Studios (Ariana Mischa Fadhila)"
+           Version="1.0.0.0"
+           UpgradeCode="B7D2F4C8-84E3-4E2A-9B51-7E4C9A1D0624"
+           Scope="perMachine">
+
+    <MajorUpgrade DowngradeErrorMessage="Versi lebih baru dari Tarung Derajat sudah terpasang." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="CompanyFolder" Name="Syubadubin Studios">
+        <Directory Id="INSTALLFOLDER" Name="Tarung Derajat" />
+      </Directory>
+    </StandardDirectory>
+
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="ApplicationProgramsFolder" Name="Syubadubin Studios" />
+    </StandardDirectory>
+
+    <StandardDirectory Id="DesktopFolder" />
+
+    <Feature Id="ProductFeature" Title="Tarung Derajat: Legenda Jagoan Nusantara" Level="1">
+      <Files Directory="INSTALLFOLDER" Include="$(var.PublishDir)\**" />
+      <ComponentRef Id="AppShortcuts" />
+    </Feature>
+
+    <Component Id="AppShortcuts" Directory="ApplicationProgramsFolder" Guid="8E51B6C3-2A47-4B9E-AF19-61A0C3F2D881">
+      <Shortcut Id="StartMenuShortcut"
+                Name="Tarung Derajat - Legenda Jagoan Nusantara"
+                Description="2D Beat 'Em Up Nusantara — Dibuat oleh Ariana Mischa Fadhila dari Syubadubin Studios"
+                Target="[INSTALLFOLDER]TarungDerajat.App.exe"
+                WorkingDirectory="INSTALLFOLDER" />
+      <Shortcut Id="DesktopShortcut"
+                Directory="DesktopFolder"
+                Name="Tarung Derajat - Legenda Jagoan Nusantara"
+                Description="2D Beat 'Em Up Nusantara — Syubadubin Studios"
+                Target="[INSTALLFOLDER]TarungDerajat.App.exe"
+                WorkingDirectory="INSTALLFOLDER" />
+      <RemoveFolder Id="CleanAppMenuFolder" On="uninstall" />
+      <RegistryValue Root="HKCU"
+                     Key="Software\SyubadubinStudios\TarungDerajat"
+                     Name="installed"
+                     Type="integer"
+                     Value="1"
+                     KeyPath="yes" />
+    </Component>
+  </Package>
+</Wix>

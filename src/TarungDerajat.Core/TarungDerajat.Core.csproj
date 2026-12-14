@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>TarungDerajat.Core</RootNamespace>
+    <AssemblyName>TarungDerajat.Core</AssemblyName>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+    <Optimize Condition="'$(Configuration)' == 'Release'">true</Optimize>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Blitz.Net" Version="1.0.0" />
+    <PackageReference Include="Blitz.Net.AI" Version="1.0.0" />
+  </ItemGroup>
+</Project>

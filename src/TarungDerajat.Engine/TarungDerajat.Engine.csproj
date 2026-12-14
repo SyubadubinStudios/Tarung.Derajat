@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>TarungDerajat.Engine</RootNamespace>
+    <AssemblyName>TarungDerajat.Engine</AssemblyName>
+    <Optimize Condition="'$(Configuration)' == 'Release'">true</Optimize>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\TarungDerajat.Core\TarungDerajat.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Blitz.Net" Version="1.0.0" />
+    <PackageReference Include="Blitz.Net.Audio" Version="1.0.0" />
+    <PackageReference Include="Blitz.Net.Audio.OpenAL" Version="1.0.0" />
+    <PackageReference Include="Blitz.Net.Networking" Version="1.0.0" />
+  </ItemGroup>
+</Project>

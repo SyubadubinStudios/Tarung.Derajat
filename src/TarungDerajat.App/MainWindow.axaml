@@ -1,0 +1,671 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:blitz="clr-namespace:Blitz.Net.Avalonia;assembly=Blitz.Net.Avalonia"
+        x:Class="TarungDerajat.App.MainWindow"
+        Title="Tarung Derajat: Legenda Jagoan Nusantara — Syubadubin Studios"
+        Width="1360" Height="790"
+        MinWidth="1024" MinHeight="620"
+        WindowStartupLocation="CenterScreen"
+        Background="#0D0B0E">
+
+  <Grid x:Name="RootGrid">
+    <!-- ================================================================
+         LAYER 0: FULL-BLEED 60 FPS BLITZ.NET 2.5D GAME ENGINE CANVAS
+         ================================================================ -->
+    <blitz:BlitzView x:Name="GameViewport"
+                     ScaleMode="Fit"
+                     Focusable="True" />
+
+    <!-- ================================================================
+         LAYER 1: FLOATING FLUID ISLAND NAVIGATION BAR (MENU SCREENS)
+         ================================================================ -->
+    <Border x:Name="TopIslandNav"
+            Classes="island-nav"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Top"
+            Margin="0,18,0,0"
+            IsVisible="False">
+      <StackPanel Orientation="Horizontal" Spacing="4">
+        <Button x:Name="NavHomeBtn" Classes="nav-pill active" Content="BERANDA" Click="OnNavHomeClick" />
+        <Button x:Name="NavMapBtn" Classes="nav-pill" Content="PETA 12 CHAPTER" Click="OnNavMapClick" />
+        <Button x:Name="NavRosterBtn" Classes="nav-pill" Content="JAGOAN" Click="OnNavRosterClick" />
+        <Button x:Name="NavWarungBtn" Classes="nav-pill" Content="WARUNG HUB" Click="OnNavWarungClick" />
+        <Button x:Name="NavSkillBtn" Classes="nav-pill" Content="SKILL TREE" Click="OnNavSkillClick" />
+        <Button x:Name="NavEncycBtn" Classes="nav-pill" Content="ENSIKLOPEDIA" Click="OnNavEncycClick" />
+        <Button x:Name="NavSettingsBtn" Classes="nav-pill" Content="PENGATURAN" Click="OnNavSettingsClick" />
+        <Button x:Name="NavCreditsBtn" Classes="nav-pill" Content="KREDIT" Click="OnNavCreditsClick" />
+        <Border Width="1" Height="18" Background="#33F3ECE1" Margin="6,0" />
+        <Button x:Name="LangToggleBtn" Classes="nav-pill" Content="ID / EN" Click="OnToggleLanguageClick" />
+        <Button x:Name="NavExitBtn" Classes="nav-pill" Foreground="#F87171" Content="KELUAR" Click="OnExitGameClick" />
+      </StackPanel>
+    </Border>
+
+    <!-- ================================================================
+         LAYER 2: OPENING & IN-GAME STORY CUTSCENE OVERLAY
+         ================================================================ -->
+    <Grid x:Name="CutsceneOverlay" IsVisible="True">
+      <!-- Top Bar: Act Pips + Skip -->
+      <Grid VerticalAlignment="Top" Margin="28,22,28,0" ColumnDefinitions="*,Auto">
+        <Border Classes="pill-tag" HorizontalAlignment="Left">
+          <TextBlock x:Name="CutsceneActBadge" Classes="eyebrow" Text="ANIMASI CERITA PEMBUKA • BABAK I / IV" />
+        </Border>
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10">
+          <Button Classes="cta-secondary" Content="ID / EN" Click="OnToggleLanguageClick" />
+          <Button x:Name="CutsceneSkipBtn" Classes="cta-secondary" Content="LEWATI [ESC]" Click="OnSkipCutsceneClick" />
+        </StackPanel>
+      </Grid>
+
+      <!-- Bottom Double-Bezel Cinema Narration Plaque -->
+      <Border Classes="bezel-outer"
+              VerticalAlignment="Bottom"
+              HorizontalAlignment="Stretch"
+              Margin="32,0,32,26"
+              MaxWidth="1120">
+        <Border Classes="bezel-inner" Padding="24,18">
+          <Grid RowDefinitions="Auto,Auto,Auto" ColumnDefinitions="*,Auto">
+            <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,0,0,6">
+              <Border Classes="pill-tag">
+                <TextBlock x:Name="CutsceneSpeakerText" Classes="eyebrow" Text="NARATOR NUSANTARA" />
+              </Border>
+              <TextBlock x:Name="CutsceneHeadlineText"
+                         Classes="display"
+                         FontSize="17"
+                         Foreground="#E8AA3D"
+                         VerticalAlignment="Center"
+                         Text="BABAK I — GEGER JAGAT" />
+            </StackPanel>
+
+            <TextBlock Grid.Row="1" Grid.ColumnSpan="2"
+                       x:Name="CutsceneNarrationText"
+                       FontSize="15.5"
+                       LineHeight="24"
+                       TextWrapping="Wrap"
+                       MaxWidth="940"
+                       HorizontalAlignment="Left"
+                       Foreground="#F3ECE1"
+                       Margin="0,4,0,12" />
+
+            <!-- Progress bar + Advance CTA -->
+            <Border Grid.Row="2" Grid.Column="0" Height="4" CornerRadius="2" Background="#28F3ECE1" VerticalAlignment="Center" Margin="0,0,20,0">
+              <Border x:Name="CutsceneProgressFill" HorizontalAlignment="Left" Width="120" CornerRadius="2" Background="#E8AA3D" />
+            </Border>
+
+            <Button Grid.Row="2" Grid.Column="1" x:Name="CutsceneNextBtn" Classes="cta-primary" Click="OnAdvanceCutsceneClick">
+              <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                <TextBlock x:Name="CutsceneNextLabel" Text="LANJUTKAN" VerticalAlignment="Center" />
+                <Border Width="24" Height="24" CornerRadius="999" Background="#28141118">
+                  <TextBlock Text="→" HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="Bold" />
+                </Border>
+              </StackPanel>
+            </Button>
+          </Grid>
+        </Border>
+      </Border>
+    </Grid>
+
+    <!-- ================================================================
+         LAYER 3: EDITORIAL SPLIT TITLE SCREEN (LEFT PANEL • LIVE CANVAS RIGHT)
+         ================================================================ -->
+    <Grid x:Name="TitleOverlay" IsVisible="False" Margin="44,86,44,30" ColumnDefinitions="560,*">
+      <StackPanel VerticalAlignment="Center" Spacing="18">
+        <Border Classes="pill-tag" HorizontalAlignment="Left">
+          <TextBlock x:Name="TitleEyebrow" Classes="eyebrow" Text="SYUBADUBIN STUDIOS • 2.5D HD PIXEL BEAT 'EM UP" />
+        </Border>
+
+        <StackPanel Spacing="4">
+          <TextBlock Classes="display" FontSize="54" LineHeight="54" LetterSpacing="-1.5" Text="TARUNG DERAJAT" />
+          <TextBlock Classes="display" FontSize="26" Foreground="#E8AA3D" LetterSpacing="1.5" Text="LEGENDA JAGOAN NUSANTARA" />
+        </StackPanel>
+
+        <TextBlock x:Name="TitleTaglineText"
+                   Classes="muted"
+                   FontSize="15"
+                   TextWrapping="Wrap"
+                   MaxWidth="480"
+                   Text="Satu Nusantara, Seribu Jagoan, Sejuta Jurus! Hadapi fenomena Geger Jagat dan Lingkar Hitam lintas 12 wilayah Indonesia bersama 4 jagoan ikonik." />
+
+        <!-- Profile Telemetry Ribbon (Double-Bezel Compact) -->
+        <Border Classes="hud-bezel-outer" HorizontalAlignment="Left">
+          <Border Classes="hud-bezel-inner" Padding="16,10">
+            <StackPanel Orientation="Horizontal" Spacing="20">
+              <StackPanel>
+                <TextBlock Classes="eyebrow" FontSize="9.5" Text="REPUTASI" />
+                <TextBlock x:Name="HomeRankText" Classes="mono" FontSize="13.5" FontWeight="Bold" Text="Tukang Ribut (120)" />
+              </StackPanel>
+              <Border Width="1" Background="#28F3ECE1" />
+              <StackPanel>
+                <TextBlock Classes="eyebrow" FontSize="9.5" Text="RUPIAH" />
+                <TextBlock x:Name="HomeRupiahText" Classes="mono" FontSize="13.5" FontWeight="Bold" Foreground="#2FB588" Text="Rp 65.000" />
+              </StackPanel>
+              <Border Width="1" Background="#28F3ECE1" />
+              <StackPanel>
+                <TextBlock Classes="eyebrow" FontSize="9.5" Text="CHAPTER" />
+                <TextBlock x:Name="HomeChaptersText" Classes="mono" FontSize="13.5" FontWeight="Bold" Text="0 / 12" />
+              </StackPanel>
+            </StackPanel>
+          </Border>
+        </Border>
+
+        <!-- Primary Button-in-Button CTA + Quick Actions -->
+        <StackPanel Orientation="Horizontal" Spacing="12" Margin="0,6,0,0">
+          <Button x:Name="BtnStartStory" Classes="cta-primary" Click="OnQuickStartStoryClick">
+            <StackPanel Orientation="Horizontal" Spacing="14" VerticalAlignment="Center">
+              <TextBlock x:Name="BtnStartStoryLabel" Text="MULAI PETUALANGAN" VerticalAlignment="Center" />
+              <Border Width="28" Height="28" CornerRadius="999" Background="#28141118">
+                <TextBlock Text="→" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="14" FontWeight="Bold" />
+              </Border>
+            </StackPanel>
+          </Button>
+
+          <Button x:Name="BtnReplayOpening" Classes="cta-secondary" Content="TONTON OPENING" Click="OnReplayOpeningClick" />
+          <Button x:Name="BtnQuickCoop" Classes="cta-secondary" Content="CO-OP 2P" Click="OnQuickCoopClick" />
+          <Button x:Name="BtnExitGame" Classes="cta-crimson" Content="KELUAR" Click="OnExitGameClick" />
+        </StackPanel>
+
+        <!-- Studio Credit Plaque -->
+        <Border Margin="0,12,0,0" Padding="0,10,0,0" BorderBrush="#26E8AA3D" BorderThickness="0,1,0,0">
+          <StackPanel Spacing="2">
+            <TextBlock x:Name="HomeCreditLine" Classes="mono" FontSize="12" Foreground="#E8AA3D"
+                       Text="Dibuat oleh Ariana Mischa Fadhila dari Syubadubin Studios" />
+            <TextBlock x:Name="HomeDisclaimerLine" FontSize="11" Foreground="#8C8278" TextWrapping="Wrap"
+                       Text="Built with .NET 10 + Avalonia UI + Blitz.Net 1.0 • Rodin MCP + sprite-gen Keyframes" />
+          </StackPanel>
+        </Border>
+      </StackPanel>
+
+      <!-- Right Side Floating Hero Spotlight Card (Bottom Right) -->
+      <Border Grid.Column="1" Classes="hud-bezel-outer" HorizontalAlignment="Right" VerticalAlignment="Bottom" MaxWidth="340">
+        <Border Classes="hud-bezel-inner">
+          <StackPanel Spacing="4">
+            <TextBlock Classes="eyebrow" FontSize="9.5" Text="JAGOAN AKTIF" />
+            <TextBlock x:Name="HomeHeroName" Classes="display" FontSize="20" Text="Bang Jali — Raja Jalanan" />
+            <TextBlock x:Name="HomeHeroQuote" Classes="muted" FontSize="12.5" FontStyle="Italic" Text="&quot;Lu jual, gue borong!&quot;" />
+          </StackPanel>
+        </Border>
+      </Border>
+    </Grid>
+
+    <!-- ================================================================
+         LAYER 4: NUSANTARA 12-CHAPTER WORLD MAP & 9 GAME MODES OVERLAY
+         ================================================================ -->
+    <Grid x:Name="MapOverlay" IsVisible="False" Margin="36,80,36,28" ColumnDefinitions="1.25*,0.85*">
+      <!-- Left: 12-Chapter Nusantara Grid & Mode Bar -->
+      <Border Classes="bezel-outer" Margin="0,0,14,0">
+        <Border Classes="bezel-inner">
+          <Grid RowDefinitions="Auto,Auto,*">
+            <StackPanel Spacing="4" Margin="0,0,0,12">
+              <TextBlock Classes="eyebrow" Text="PETA PETUALANGAN NUSANTARA • 12 WILAYAH" />
+              <TextBlock x:Name="MapTitleText" Classes="display" FontSize="24" Text="Pilih Chapter &amp; Mode Permainan" />
+            </StackPanel>
+
+            <!-- 9 Game Modes Horizontal Scroll Selector -->
+            <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled" Margin="0,0,0,14">
+              <StackPanel x:Name="ModePillsPanel" Orientation="Horizontal" Spacing="8" />
+            </ScrollViewer>
+
+            <!-- 12 Chapters Scrollable Asymmetric List -->
+            <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+              <WrapPanel x:Name="ChapterCardsPanel" Orientation="Horizontal" />
+            </ScrollViewer>
+          </Grid>
+        </Border>
+      </Border>
+
+      <!-- Right: Selected Chapter Dossier + Launch Button -->
+      <Border Grid.Column="1" Classes="bezel-outer">
+        <Border Classes="bezel-inner">
+          <Grid RowDefinitions="*,Auto">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+              <StackPanel Spacing="12">
+                <Border Classes="pill-tag" HorizontalAlignment="Left">
+                  <TextBlock x:Name="SelChapterBadge" Classes="eyebrow" Text="CHAPTER 01 • JAKARTA" />
+                </Border>
+                <TextBlock x:Name="SelChapterTitle" Classes="display" FontSize="28" Text="Preman Ibu Kota" TextWrapping="Wrap" />
+                <TextBlock x:Name="SelChapterLocations" Classes="muted" FontSize="13" TextWrapping="Wrap" />
+
+                <Border Background="#1EFFFFFF" Height="1" Margin="0,4" />
+
+                <StackPanel Spacing="6">
+                  <TextBlock Classes="eyebrow" FontSize="10" Text="RINGKASAN CERITA" />
+                  <TextBlock x:Name="SelChapterStory" Foreground="#F3ECE1" FontSize="13.5" LineHeight="21" TextWrapping="Wrap" />
+                </StackPanel>
+
+                <Border Background="#202FB588" BorderBrush="#552FB588" BorderThickness="1" CornerRadius="12" Padding="12,10">
+                  <StackPanel Spacing="3">
+                    <TextBlock Classes="eyebrow" Foreground="#2FB588" FontSize="9.5" Text="MEKANIK KHUSUS &amp; CUACA ARENA" />
+                    <TextBlock x:Name="SelChapterMechanic" Foreground="#E4F9F0" FontSize="12.5" TextWrapping="Wrap" />
+                  </StackPanel>
+                </Border>
+
+                <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" Margin="0,4">
+                  <StackPanel Margin="0,0,8,8">
+                    <TextBlock Classes="eyebrow" FontSize="9.5" Text="BOS MANUSIA" />
+                    <TextBlock x:Name="SelChapterHumanBoss" FontWeight="SemiBold" FontSize="13" TextWrapping="Wrap" />
+                  </StackPanel>
+                  <StackPanel Grid.Column="1" Margin="8,0,0,8">
+                    <TextBlock Classes="eyebrow" FontSize="9.5" Text="BOS GAIB" />
+                    <TextBlock x:Name="SelChapterGaibBoss" Foreground="#D63E3A" FontWeight="SemiBold" FontSize="13" TextWrapping="Wrap" />
+                  </StackPanel>
+                  <StackPanel Grid.Row="1">
+                    <TextBlock Classes="eyebrow" FontSize="9.5" Text="JURUS DAERAH" />
+                    <TextBlock x:Name="SelChapterJurus" Foreground="#E8AA3D" FontWeight="Bold" FontSize="13" />
+                  </StackPanel>
+                  <StackPanel Grid.Row="1" Grid.Column="1" Margin="8,0,0,0">
+                    <TextBlock Classes="eyebrow" FontSize="9.5" Text="STAGE KENDARAAN" />
+                    <TextBlock x:Name="SelChapterVehicle" FontWeight="SemiBold" FontSize="13" />
+                  </StackPanel>
+                </Grid>
+
+                <Border Background="#1CE8AA3D" CornerRadius="12" Padding="12,9">
+                  <TextBlock x:Name="SelModeDescText" FontSize="12.5" Foreground="#F3ECE1" TextWrapping="Wrap" />
+                </Border>
+              </StackPanel>
+            </ScrollViewer>
+
+            <Button Grid.Row="1" x:Name="BtnLaunchSelectedChapter" Classes="cta-primary" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Margin="0,14,0,0" Click="OnLaunchSelectedChapterClick">
+              <StackPanel Orientation="Horizontal" Spacing="14" VerticalAlignment="Center">
+                <TextBlock x:Name="BtnLaunchChapterLabel" Text="BERANGKAT KE ARENA" VerticalAlignment="Center" />
+                <Border Width="26" Height="26" CornerRadius="999" Background="#28141118">
+                  <TextBlock Text="→" HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="Bold" />
+                </Border>
+              </StackPanel>
+            </Button>
+          </Grid>
+        </Border>
+      </Border>
+    </Grid>
+
+    <!-- ================================================================
+         LAYER 5: CHARACTER ROSTER & CO-OP / PARTNER SETUP OVERLAY
+         ================================================================ -->
+    <Grid x:Name="RosterOverlay" IsVisible="False" Margin="36,80,36,28" ColumnDefinitions="1.15*,0.85*">
+      <Border Classes="bezel-outer" Margin="0,0,14,0">
+        <Border Classes="bezel-inner">
+          <Grid RowDefinitions="Auto,*,Auto">
+            <StackPanel Spacing="4" Margin="0,0,0,12">
+              <TextBlock Classes="eyebrow" Text="4 JAGOAN UTAMA + 6 KARAKTER RAHASIA" />
+              <TextBlock Classes="display" FontSize="24" Text="Pilih Petarung &amp; Partner Resonansi" />
+            </StackPanel>
+
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+              <StackPanel x:Name="HeroCardsPanel" Spacing="8" />
+            </ScrollViewer>
+
+            <!-- Partner / Co-op Toggle Footer -->
+            <Border Grid.Row="2" Background="#1CE8AA3D" CornerRadius="14" Padding="14,10" Margin="0,12,0,0">
+              <Grid ColumnDefinitions="*,Auto,Auto">
+                <StackPanel VerticalAlignment="Center">
+                  <TextBlock Classes="eyebrow" FontSize="9.5" Text="PARTNER &amp; RESONANSI NUSANTARA" />
+                  <TextBlock x:Name="SynergyPreviewText" FontSize="12.5" FontWeight="SemiBold" Text="Angin Ribut Tanah Abang (Bang Jali + Mbak Sekar)" />
+                </StackPanel>
+                <Button Grid.Column="1" x:Name="BtnCyclePartner" Classes="cta-secondary" Margin="8,0" Content="GANTI PARTNER" Click="OnCyclePartnerClick" />
+                <Button Grid.Column="2" x:Name="BtnToggleP2Mode" Classes="cta-secondary" Content="MODE: AI PARTNER" Click="OnToggleP2HumanClick" />
+              </Grid>
+            </Border>
+          </Grid>
+        </Border>
+      </Border>
+
+      <!-- Selected Hero Deep Dossier -->
+      <Border Grid.Column="1" Classes="bezel-outer">
+        <Border Classes="bezel-inner">
+          <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Spacing="12">
+              <Border Classes="pill-tag" HorizontalAlignment="Left">
+                <TextBlock x:Name="HeroOriginBadge" Classes="eyebrow" Text="JAKARTA • 35 TAHUN" />
+              </Border>
+              <TextBlock x:Name="HeroDetailName" Classes="display" FontSize="30" Text="Bang Jali" />
+              <TextBlock x:Name="HeroDetailSubtitle" Foreground="#E8AA3D" FontWeight="SemiBold" FontSize="14" Text="Jali Saputra — Raja Jalanan" />
+              <TextBlock x:Name="HeroDetailQuote" FontStyle="Italic" Foreground="#F3ECE1" FontSize="14" Text="&quot;Lu jual, gue borong!&quot;" />
+              <TextBlock x:Name="HeroDetailBio" Classes="muted" FontSize="13" TextWrapping="Wrap" />
+
+              <!-- Stat Bars -->
+              <StackPanel x:Name="HeroStatsPanel" Spacing="6" Margin="0,4" />
+
+              <Border Background="#20D63E3A" BorderBrush="#66D63E3A" BorderThickness="1" CornerRadius="12" Padding="12,10">
+                <StackPanel Spacing="2">
+                  <TextBlock Classes="eyebrow" Foreground="#D63E3A" FontSize="9.5" Text="ULTIMATE PAMUNGKAS [O]" />
+                  <TextBlock x:Name="HeroUltimateName" FontWeight="Bold" FontSize="14" />
+                  <TextBlock x:Name="HeroUltimateDesc" FontSize="12.5" Foreground="#E6DDD2" TextWrapping="Wrap" />
+                </StackPanel>
+              </Border>
+
+              <TextBlock Classes="eyebrow" FontSize="10" Text="DAFTAR JURUS &amp; MASTERY LV 1–5" Margin="0,4,0,0" />
+              <StackPanel x:Name="HeroMovesPanel" Spacing="6" />
+            </StackPanel>
+          </ScrollViewer>
+        </Border>
+      </Border>
+    </Grid>
+
+    <!-- ================================================================
+         LAYER 6: WARUNG HUB (12 MAKANAN, KOSTUM, SIDE QUEST, SEKUTU)
+         ================================================================ -->
+    <Grid x:Name="WarungOverlay" IsVisible="False" Margin="36,80,36,28">
+      <Border Classes="bezel-outer">
+        <Border Classes="bezel-inner">
+          <Grid RowDefinitions="Auto,Auto,*">
+            <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,12">
+              <StackPanel>
+                <TextBlock Classes="eyebrow" Text="WARUNG HUB NUSANTARA • KULINER, KOSTUM, QUEST &amp; SEKUTU" />
+                <TextBlock Classes="display" FontSize="26" Text="Warung Mbah Kromo &amp; Pos Ronda Pak RT" />
+              </StackPanel>
+              <Border Grid.Column="1" Classes="hud-bezel-outer" VerticalAlignment="Center">
+                <Border Classes="hud-bezel-inner" Padding="16,8">
+                  <StackPanel Orientation="Horizontal" Spacing="16">
+                    <TextBlock x:Name="WarungRupiahText" Classes="mono" FontSize="14" FontWeight="Bold" Foreground="#2FB588" Text="Rp 65.000" />
+                    <TextBlock x:Name="WarungDiscountText" Classes="mono" FontSize="12.5" Foreground="#E8AA3D" Text="Diskon Reputasi: 5%" />
+                  </StackPanel>
+                </Border>
+              </Border>
+            </Grid>
+
+            <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8" Margin="0,0,0,14">
+              <Button x:Name="TabFoodBtn" Classes="nav-pill active" Content="12 KULINER &amp; BUFF" Click="OnWarungTabFood" />
+              <Button x:Name="TabCostumeBtn" Classes="nav-pill" Content="KOSTUM NUSANTARA" Click="OnWarungTabCostume" />
+              <Button x:Name="TabQuestBtn" Classes="nav-pill" Content="5 SIDE QUEST" Click="OnWarungTabQuest" />
+              <Button x:Name="TabAllyBtn" Classes="nav-pill" Content="SEKUTU ASSIST" Click="OnWarungTabAlly" />
+            </StackPanel>
+
+            <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+              <WrapPanel x:Name="WarungItemsPanel" Orientation="Horizontal" />
+            </ScrollViewer>
+          </Grid>
+        </Border>
+      </Border>
+    </Grid>
+
+    <!-- ================================================================
+         LAYER 7: 5-BRANCH SKILL TREE OVERLAY
+         ================================================================ -->
+    <Grid x:Name="SkillOverlay" IsVisible="False" Margin="36,80,36,28">
+      <Border Classes="bezel-outer">
+        <Border Classes="bezel-inner">
+          <Grid RowDefinitions="Auto,*">
+            <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,14">
+              <StackPanel>
+                <TextBlock Classes="eyebrow" Text="PROGRESI PENDEKAR • 5 CABANG ILMU" />
+                <TextBlock Classes="display" FontSize="26" Text="Pohon Jurus Tarung Derajat" />
+              </StackPanel>
+              <Border Grid.Column="1" Classes="pill-tag" VerticalAlignment="Center">
+                <TextBlock x:Name="SkillPointsBadge" Classes="mono" FontSize="14" FontWeight="Bold" Foreground="#E8AA3D" Text="SKILL POINTS: 3" />
+              </Border>
+            </Grid>
+
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+              <StackPanel x:Name="SkillBranchesPanel" Spacing="14" />
+            </ScrollViewer>
+          </Grid>
+        </Border>
+      </Border>
+    </Grid>
+
+    <!-- ================================================================
+         LAYER 8: JAGOAN ENCYCLOPEDIA (FAKTA BUDAYA VS FIKSI)
+         ================================================================ -->
+    <Grid x:Name="EncycOverlay" IsVisible="False" Margin="36,80,36,28">
+      <Border Classes="bezel-outer">
+        <Border Classes="bezel-inner">
+          <Grid RowDefinitions="Auto,*">
+            <StackPanel Margin="0,0,0,14" Spacing="4">
+              <TextBlock Classes="eyebrow" Text="ENSIKLOPEDIA JAGOAN • FAKTA BUDAYA &amp; FIKSI GIM" />
+              <TextBlock Classes="display" FontSize="26" Text="Arsip Bela Diri, Mitologi &amp; Kuliner Nusantara" />
+            </StackPanel>
+
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+              <StackPanel x:Name="EncycItemsPanel" Spacing="12" />
+            </ScrollViewer>
+          </Grid>
+        </Border>
+      </Border>
+    </Grid>
+
+    <!-- ================================================================
+         LAYER 9: SETTINGS & CONTROLS OVERLAY
+         ================================================================ -->
+    <Grid x:Name="SettingsOverlay" IsVisible="False" Margin="36,80,36,28" ColumnDefinitions="*,*">
+      <Border Classes="bezel-outer" Margin="0,0,14,0">
+        <Border Classes="bezel-inner">
+          <StackPanel Spacing="16">
+            <TextBlock Classes="eyebrow" Text="AUDIO, VISUAL &amp; BAHASA" />
+            <TextBlock Classes="display" FontSize="24" Text="Pengaturan Gim" />
+
+            <StackPanel Spacing="6">
+              <TextBlock Text="Bahasa / Language" FontWeight="SemiBold" />
+              <StackPanel Orientation="Horizontal" Spacing="10">
+                <Button x:Name="SetLangIdBtn" Classes="cta-secondary" Content="Bahasa Indonesia" Click="OnSetIndonesianClick" />
+                <Button x:Name="SetLangEnBtn" Classes="cta-secondary" Content="English" Click="OnSetEnglishClick" />
+              </StackPanel>
+            </StackPanel>
+
+            <StackPanel Spacing="4">
+              <TextBlock x:Name="VolMasterLabel" Text="Master Volume: 80%" />
+              <Slider x:Name="VolMasterSlider" Minimum="0" Maximum="100" Value="80" ValueChanged="OnAudioSliderChanged" />
+              <TextBlock x:Name="VolMusicLabel" Text="Musik Nusantara (Gamelan / Synthwave): 65%" />
+              <Slider x:Name="VolMusicSlider" Minimum="0" Maximum="100" Value="65" ValueChanged="OnAudioSliderChanged" />
+              <TextBlock x:Name="VolSfxLabel" Text="Efek Pukulan &amp; Jurus (SFX): 85%" />
+              <Slider x:Name="VolSfxSlider" Minimum="0" Maximum="100" Value="85" ValueChanged="OnAudioSliderChanged" />
+            </StackPanel>
+
+            <StackPanel Spacing="8">
+              <CheckBox x:Name="ChkScreenShake" IsChecked="True" Content="Screen Shake &amp; Hit-Stop Sinematik" IsCheckedChanged="OnVisualToggleChanged" />
+              <CheckBox x:Name="ChkDynamicLight" IsChecked="True" Content="2D Dynamic Lighting &amp; Bloom" IsCheckedChanged="OnVisualToggleChanged" />
+              <CheckBox x:Name="ChkDamageNumbers" IsChecked="True" Content="Tampilkan Angka Damage &amp; Komik (BUK! / DAR!)" IsCheckedChanged="OnVisualToggleChanged" />
+            </StackPanel>
+          </StackPanel>
+        </Border>
+      </Border>
+
+      <Border Grid.Column="1" Classes="bezel-outer">
+        <Border Classes="bezel-inner">
+          <StackPanel Spacing="12">
+            <TextBlock Classes="eyebrow" Text="SKEMA KONTROL • KEYBOARD &amp; GAMEPAD" />
+            <TextBlock Classes="display" FontSize="24" Text="Daftar Jurus &amp; Tombol" />
+            <TextBlock Classes="mono" FontSize="12.5" LineHeight="24" TextWrapping="Wrap"
+                       Text="PLAYER 1 (Keyboard / Gamepad):&#x0a;  WASD / Arrows / Stick  → Gerak 2.5D&#x0a;  J / Z / [X]            → Light Attack (3x Combo)&#x0a;  K / X / [Y]            → Heavy Attack / Finisher&#x0a;  Space / [A]            → Lompat / Air Combo&#x0a;  Shift / L / [B]        → Dodge Roll + Afterimage&#x0a;  I / C / [LB]           → Block &amp; Wayang Perfect Parry&#x0a;  G / [RB]               → Grab &amp; Bantingan Aspal&#x0a;  U / [RT]               → Jurus Spesial Daerah&#x0a;  O / [LT]               → Ultimate / Jurus Resonansi&#x0a;  R                      → Mode Nekat (HP &lt; 25%)&#x0a;  Q                      → Panggil Sekutu Assist&#x0a;  E                      → Jurus Sabar (Tenangkan Emak Rusun)&#x0a;  F                      → Makan Bekal Warung Hub&#x0a;&#x0a;PLAYER 2 LOCAL CO-OP:&#x0a;  Arrow Keys + NumPad 1/2/0/3/4/5/6/7/8/9" />
+          </StackPanel>
+        </Border>
+      </Border>
+    </Grid>
+
+    <!-- ================================================================
+         LAYER 10: LIVE AGENCY-GRADE COMBAT HUD OVERLAY
+         ================================================================ -->
+    <Grid x:Name="CombatHudOverlay" IsVisible="False" IsHitTestVisible="False" Margin="20,16,20,16">
+      <!-- Top-Left: P1 & P2 Double-Bezel Status Bars -->
+      <StackPanel HorizontalAlignment="Left" VerticalAlignment="Top" Spacing="8">
+        <Border Classes="hud-bezel-outer" Width="360">
+          <Border Classes="hud-bezel-inner" Padding="14,10">
+            <StackPanel Spacing="6">
+              <Grid ColumnDefinitions="*,Auto">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <TextBlock x:Name="HudP1Name" Classes="display" FontSize="15.5" Text="BANG JALI" />
+                  <Border x:Name="HudNekatBadge" Background="#D63E3A" CornerRadius="999" Padding="7,2" IsVisible="False">
+                    <TextBlock Text="MODE NEKAT" FontSize="9.5" FontWeight="Bold" Foreground="#F3ECE1" />
+                  </Border>
+                </StackPanel>
+                <TextBlock Grid.Column="1" x:Name="HudP1Lives" Classes="mono" FontSize="12" Foreground="#E8AA3D" Text="NYAWA ×3" />
+              </Grid>
+
+              <!-- HP Bar -->
+              <Grid>
+                <Border Height="11" CornerRadius="5" Background="#2E2530" />
+                <Border x:Name="HudP1HpFill" HorizontalAlignment="Left" Height="11" Width="324" CornerRadius="5" Background="#E8AA3D" />
+                <TextBlock x:Name="HudP1HpText" Classes="mono" FontSize="9.5" HorizontalAlignment="Right" Margin="0,-1,6,0" Text="220/220" />
+              </Grid>
+
+              <!-- Semangat Petarung & Assist -->
+              <Grid ColumnDefinitions="1.6*,0.9*" Margin="0,2,0,0">
+                <StackPanel Margin="0,0,8,0">
+                  <Grid>
+                    <Border Height="7" CornerRadius="4" Background="#22202B" />
+                    <Border x:Name="HudP1SpiritFill" HorizontalAlignment="Left" Height="7" Width="90" CornerRadius="4" Background="#2FB588" />
+                  </Grid>
+                  <TextBlock x:Name="HudP1SpiritLabel" Classes="mono" FontSize="9.5" Foreground="#2FB588" Text="SEMANGAT 40%" Margin="0,2,0,0" />
+                </StackPanel>
+                <StackPanel Grid.Column="1">
+                  <Grid>
+                    <Border Height="7" CornerRadius="4" Background="#22202B" />
+                    <Border x:Name="HudP1AssistFill" HorizontalAlignment="Left" Height="7" Width="60" CornerRadius="4" Background="#E8AA3D" />
+                  </Grid>
+                  <TextBlock x:Name="HudP1AssistLabel" Classes="mono" FontSize="9.5" Foreground="#E8AA3D" Text="ASSIST [Q]" Margin="0,2,0,0" />
+                </StackPanel>
+              </Grid>
+
+              <TextBlock x:Name="HudP1StatusNote" Classes="mono" FontSize="10" Foreground="#A89E92" Text="Bekal [F]: 4 • Senjata: Tangan Kosong" />
+            </StackPanel>
+          </Border>
+        </Border>
+
+        <!-- Compact P2 / Partner HUD -->
+        <Border x:Name="HudP2Box" Classes="hud-bezel-outer" Width="260" IsVisible="False">
+          <Border Classes="hud-bezel-inner" Padding="12,7">
+            <StackPanel Spacing="4">
+              <Grid ColumnDefinitions="*,Auto">
+                <TextBlock x:Name="HudP2Name" Classes="display" FontSize="12.5" Foreground="#2FB588" Text="MBAK SEKAR (AI)" />
+                <TextBlock x:Name="HudP2SpiritText" Grid.Column="1" Classes="mono" FontSize="10" Foreground="#E8AA3D" Text="SP 40%" />
+              </Grid>
+              <Border Height="7" CornerRadius="3" Background="#2E2530">
+                <Border x:Name="HudP2HpFill" HorizontalAlignment="Left" Height="7" Width="220" CornerRadius="3" Background="#2FB588" />
+              </Border>
+            </StackPanel>
+          </Border>
+        </Border>
+      </StackPanel>
+
+      <!-- Top-Center: Double-Dragon Multi-Zone Stage Progress Track -->
+      <Border Classes="hud-bezel-outer" HorizontalAlignment="Center" VerticalAlignment="Top" Width="340">
+        <Border Classes="hud-bezel-inner" Padding="14,8">
+          <StackPanel Spacing="5">
+            <Grid ColumnDefinitions="*,Auto">
+              <TextBlock x:Name="HudZoneLabel" Classes="eyebrow" FontSize="9.5" Text="ZONA 1/3 • GANG KAMPUNG" />
+              <TextBlock Grid.Column="1" x:Name="HudWaveLabel" Classes="mono" FontSize="10" Foreground="#2FB588" Text="WAVE 1/6" />
+            </Grid>
+            <Grid>
+              <Border Height="6" CornerRadius="3" Background="#2A2430" />
+              <Border x:Name="HudStageProgressFill" HorizontalAlignment="Left" Height="6" Width="40" CornerRadius="3" Background="#2FB588" />
+              <Border Width="8" Height="8" CornerRadius="999" Background="#E8AA3D" HorizontalAlignment="Center" VerticalAlignment="Center" />
+              <Border Width="9" Height="9" CornerRadius="999" Background="#D63E3A" HorizontalAlignment="Right" VerticalAlignment="Center" />
+            </Grid>
+          </StackPanel>
+        </Border>
+      </Border>
+
+      <!-- Top-Right: Score, Chapter Telemetry & Dynamic Combo Callout -->
+      <StackPanel HorizontalAlignment="Right" VerticalAlignment="Top" Spacing="8">
+        <Border Classes="hud-bezel-outer">
+          <Border Classes="hud-bezel-inner" Padding="16,10">
+            <StackPanel HorizontalAlignment="Right" Spacing="2">
+              <TextBlock x:Name="HudChapterTag" Classes="eyebrow" FontSize="10" HorizontalAlignment="Right" Text="CH.01 • JAKARTA • MALAM NEON" />
+              <TextBlock x:Name="HudScoreText" Classes="mono" FontSize="22" FontWeight="Bold" HorizontalAlignment="Right" Text="000,000" />
+              <TextBlock x:Name="HudEventToast" FontSize="11" Foreground="#2FB588" HorizontalAlignment="Right" IsVisible="False" />
+            </StackPanel>
+          </Border>
+        </Border>
+
+        <Border x:Name="HudComboBox" Classes="hud-bezel-outer" HorizontalAlignment="Right" IsVisible="False">
+          <Border Classes="hud-bezel-inner" Padding="16,8" Background="#EC2A1519" BorderBrush="#E8AA3D">
+            <StackPanel HorizontalAlignment="Right">
+              <TextBlock x:Name="HudComboNumber" Classes="display" FontSize="30" Foreground="#E8AA3D" Text="12 HITS!" />
+              <TextBlock x:Name="HudComboRank" Classes="eyebrow" Foreground="#F3ECE1" HorizontalAlignment="Right" Text="RANTAI BOGEM!" />
+            </StackPanel>
+          </Border>
+        </Border>
+      </StackPanel>
+
+      <!-- Bottom-Center: Boss Multi-Phase Health Bar -->
+      <Border x:Name="HudBossBox" Classes="hud-bezel-outer" VerticalAlignment="Bottom" HorizontalAlignment="Center" Width="560" Margin="0,0,0,28" IsVisible="False">
+        <Border Classes="hud-bezel-inner" Padding="16,10">
+          <StackPanel Spacing="5">
+            <Grid ColumnDefinitions="*,Auto">
+              <TextBlock x:Name="HudBossName" Classes="display" FontSize="16" Foreground="#F3ECE1" Text="ARYA WISESA — SANG MAHAJAGO" />
+              <TextBlock Grid.Column="1" x:Name="HudBossPhase" Classes="eyebrow" Foreground="#D63E3A" Text="FASE 1 / 4" />
+            </Grid>
+            <Border Height="12" CornerRadius="6" Background="#321B20">
+              <Border x:Name="HudBossHpFill" HorizontalAlignment="Left" Height="12" Width="520" CornerRadius="6" Background="#D63E3A" />
+            </Border>
+          </StackPanel>
+        </Border>
+      </Border>
+
+      <!-- Bottom Controls Strip -->
+      <Border VerticalAlignment="Bottom" HorizontalAlignment="Left" Background="#AA120F16" CornerRadius="999" Padding="14,5">
+        <TextBlock x:Name="HudControlsHint" Classes="mono" FontSize="10.5" Foreground="#C7BEB2"
+                   Text="[WASD] Gerak • [J/K] Combo • [Space] Lompat • [I] Parry • [U] Jurus • [O] Ultimate • [E] Sabar • [F] Makanan • [Esc] Jeda" />
+      </Border>
+    </Grid>
+
+    <!-- ================================================================
+         LAYER 11: PAUSE, MORAL CHOICE & STAGE VICTORY MODALS
+         ================================================================ -->
+    <Grid x:Name="PauseOverlay" IsVisible="False" Background="#AA09070B">
+      <Border Classes="bezel-outer" HorizontalAlignment="Center" VerticalAlignment="Center" Width="440">
+        <Border Classes="bezel-inner">
+          <StackPanel Spacing="14" HorizontalAlignment="Stretch">
+            <TextBlock x:Name="PauseEyebrow" Classes="eyebrow" HorizontalAlignment="Center" Text="PERMAINAN DIJEDA" />
+            <TextBlock x:Name="PauseHeading" Classes="display" FontSize="28" HorizontalAlignment="Center" Text="TARIK NAPAS SEJENAK" />
+            <Button x:Name="BtnPauseResume" Classes="cta-primary" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Content="LANJUTKAN PERTARUNGAN" Click="OnResumeClick" />
+            <Button x:Name="BtnPauseRestart" Classes="cta-secondary" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Content="ULANGI CHAPTER" Click="OnRestartStageClick" />
+            <Button x:Name="BtnPauseWarung" Classes="cta-secondary" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Content="BUKA WARUNG HUB" Click="OnPauseToWarungClick" />
+            <Button x:Name="BtnPauseHome" Classes="cta-secondary" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Content="KEMBALI KE BERANDA" Click="OnReturnHomeClick" />
+            <Button x:Name="BtnPauseExit" Classes="cta-crimson" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Content="KELUAR GIM" Click="OnExitGameClick" />
+          </StackPanel>
+        </Border>
+      </Border>
+    </Grid>
+
+    <Grid x:Name="MoralChoiceOverlay" IsVisible="False" Background="#BA09070B">
+      <Border Classes="bezel-outer" HorizontalAlignment="Center" VerticalAlignment="Center" Width="680">
+        <Border Classes="bezel-inner">
+          <StackPanel Spacing="14">
+            <Border Classes="pill-tag" HorizontalAlignment="Left">
+              <TextBlock Classes="eyebrow" Text="PILIHAN MORAL PASCA-BOS • MENENTUKAN ENDING" />
+            </Border>
+            <TextBlock x:Name="MoralChoiceTitle" Classes="display" FontSize="26" Text="Nasib Sang Lawan di Tanganmu" />
+            <TextBlock x:Name="MoralChoiceSubtitle" Classes="muted" FontSize="13.5" TextWrapping="Wrap"
+                       Text="Setiap keputusan memengaruhi Reputasi Nusantara, sekutu Assist yang bergabung, diskon Warung Hub, dan 4 jalur Ending!" />
+            <StackPanel x:Name="MoralChoicesPanel" Spacing="10" Margin="0,4" />
+          </StackPanel>
+        </Border>
+      </Border>
+    </Grid>
+
+    <Grid x:Name="SummaryOverlay" IsVisible="False" Background="#BA09070B">
+      <Border Classes="bezel-outer" HorizontalAlignment="Center" VerticalAlignment="Center" Width="620">
+        <Border Classes="bezel-inner">
+          <StackPanel Spacing="14">
+            <Border Classes="pill-tag" HorizontalAlignment="Left">
+              <TextBlock x:Name="SummaryEyebrow" Classes="eyebrow" Text="HASIL PERTARUNGAN" />
+            </Border>
+            <TextBlock x:Name="SummaryTitle" Classes="display" FontSize="30" Text="KEMENANGAN NUSANTARA!" />
+            <TextBlock x:Name="SummaryStatsText" Classes="mono" FontSize="13.5" LineHeight="24" TextWrapping="Wrap" />
+            <Border x:Name="SummaryEndingCard" Background="#20E8AA3D" BorderBrush="#66E8AA3D" BorderThickness="1" CornerRadius="14" Padding="14,12" IsVisible="False">
+              <StackPanel Spacing="4">
+                <TextBlock x:Name="SummaryEndingTitle" Classes="display" FontSize="18" Foreground="#E8AA3D" />
+                <TextBlock x:Name="SummaryEndingBody" FontSize="13" TextWrapping="Wrap" Foreground="#F3ECE1" />
+              </StackPanel>
+            </Border>
+            <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,6,0,0">
+              <Button x:Name="BtnNextChapter" Classes="cta-primary" Content="CHAPTER BERIKUTNYA →" Click="OnNextChapterClick" />
+              <Button Classes="cta-secondary" Content="WARUNG HUB" Click="OnPauseToWarungClick" />
+              <Button Classes="cta-secondary" Content="KREDIT" Click="OnNavCreditsClick" />
+              <Button Classes="cta-secondary" Content="BERANDA" Click="OnReturnHomeClick" />
+            </StackPanel>
+          </StackPanel>
+        </Border>
+      </Border>
+    </Grid>
+
+    <!-- ================================================================
+         LAYER 12: SIDE-SCROLLING CREDITS FLOATING RETURN ACTION
+         ================================================================ -->
+    <Button x:Name="CreditsBackBtn"
+            Classes="cta-secondary"
+            Content="← KEMBALI KE BERANDA [ESC]"
+            HorizontalAlignment="Right"
+            VerticalAlignment="Top"
+            Margin="0,14,24,0"
+            IsVisible="False"
+            Click="OnReturnHomeClick" />
+  </Grid>
+</Window>

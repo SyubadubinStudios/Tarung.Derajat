@@ -1,0 +1,137 @@
+{
+  "kind": "sprite-gen-slice-sheet",
+  "version": 1,
+  "sheet": "walk_ujang_sheet.png",
+  "grid": [
+    4,
+    1
+  ],
+  "canvas": {
+    "w": 256,
+    "h": 256
+  },
+  "baseline_y": 244.0,
+  "target_height": 166.0,
+  "scale": "sheet",
+  "fit": "contain",
+  "factor": 0.31144465290806755,
+  "factor_from": {
+    "rule": "target_height",
+    "cell": "walk_01"
+  },
+  "alpha_cleanup": "alpha-cleanup.json",
+  "cells": [
+    {
+      "name": "walk_00",
+      "file": "walk_00.png",
+      "factor": 0.31144465290806755,
+      "factor_from": "target_height",
+      "subject": {
+        "sheet": {
+          "w": 338,
+          "h": 528
+        },
+        "canvas": {
+          "w": 105,
+          "h": 164
+        }
+      },
+      "box": {
+        "x": 76,
+        "y": 80,
+        "w": 105,
+        "h": 164
+      },
+      "anchor": [
+        128.5,
+        244.0
+      ],
+      "clipped_px": 0,
+      "parts": 2
+    },
+    {
+      "name": "walk_01",
+      "file": "walk_01.png",
+      "factor": 0.31144465290806755,
+      "factor_from": "target_height",
+      "subject": {
+        "sheet": {
+          "w": 247,
+          "h": 533
+        },
+        "canvas": {
+          "w": 77,
+          "h": 166
+        }
+      },
+      "box": {
+        "x": 86,
+        "y": 78,
+        "w": 81,
+        "h": 166
+      },
+      "anchor": [
+        128.525,
+        244.0
+      ],
+      "clipped_px": 0,
+      "parts": 2
+    },
+    {
+      "name": "walk_02",
+      "file": "walk_02.png",
+      "factor": 0.31144465290806755,
+      "factor_from": "target_height",
+      "subject": {
+        "sheet": {
+          "w": 359,
+          "h": 532
+        },
+        "canvas": {
+          "w": 112,
+          "h": 166
+        }
+      },
+      "box": {
+        "x": 72,
+        "y": 78,
+        "w": 112,
+        "h": 166
+      },
+      "anchor": [
+        128.0,
+        244.0
+      ],
+      "clipped_px": 0,
+      "parts": 2
+    },
+    {
+      "name": "walk_03",
+      "file": "walk_03.png",
+      "factor": 0.31144465290806755,
+      "factor_from": "target_height",
+      "subject": {
+        "sheet": {
+          "w": 236,
+          "h": 533
+        },
+        "canvas": {
+          "w": 74,
+          "h": 166
+        }
+      },
+      "box": {
+        "x": 86,
+        "y": 78,
+        "w": 79,
+        "h": 166
+      },
+      "anchor": [
+        128.299,
+        244.0
+      ],
+      "clipped_px": 0,
+      "parts": 2
+    }
+  ]
+}

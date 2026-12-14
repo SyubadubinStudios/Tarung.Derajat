@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>TarungDerajat.App</RootNamespace>
+    <AssemblyName>TarungDerajat.App</AssemblyName>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\TarungDerajat.Core\TarungDerajat.Core.csproj" />
+    <ProjectReference Include="..\TarungDerajat.Engine\TarungDerajat.Engine.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Blitz.Net.Avalonia" Version="1.0.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="..\..\assets\**\*"
+             Exclude="..\..\assets\raw\**\*;..\..\assets\**\*.json"
+             Link="assets\%(RecursiveDir)%(Filename)%(Extension)"
+             CopyToOutputDirectory="PreserveNewest"
+             Condition="Exists('..\..\assets')" />
+  </ItemGroup>
+</Project>

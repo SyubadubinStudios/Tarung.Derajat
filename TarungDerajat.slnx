@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/TarungDerajat.Core/TarungDerajat.Core.csproj" />
+    <Project Path="src/TarungDerajat.Engine/TarungDerajat.Engine.csproj" />
+    <Project Path="src/TarungDerajat.App/TarungDerajat.App.csproj" />
+    <Project Path="src/TarungDerajat.Tests/TarungDerajat.Tests.csproj" />
+  </Folder>
+</Solution>

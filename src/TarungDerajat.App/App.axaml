@@ -1,0 +1,206 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="TarungDerajat.App.App"
+             RequestedThemeVariant="Dark">
+  <Application.Styles>
+    <FluentTheme />
+
+    <!-- ================================================================
+         TARUNG DERAJAT: NUSANTARA OBSIDIAN & WAYANG GOLD DESIGN TOKENS
+         Double-Bezel Machined Architecture • Editorial Typography • Zero Slop
+         ================================================================ -->
+    <Style Selector="Window">
+      <Setter Property="Background" Value="#0D0B0E" />
+      <Setter Property="Foreground" Value="#F3ECE1" />
+      <Setter Property="FontFamily" Value="Segoe UI Variable Text, Bahnschrift, Segoe UI, sans-serif" />
+    </Style>
+
+    <Style Selector="TextBlock.display">
+      <Setter Property="FontFamily" Value="Bahnschrift, Segoe UI Variable Display, Segoe UI, sans-serif" />
+      <Setter Property="FontWeight" Value="Bold" />
+      <Setter Property="Foreground" Value="#F3ECE1" />
+    </Style>
+
+    <Style Selector="TextBlock.eyebrow">
+      <Setter Property="FontFamily" Value="Cascadia Mono, Consolas, monospace" />
+      <Setter Property="FontSize" Value="11" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="LetterSpacing" Value="2.2" />
+      <Setter Property="Foreground" Value="#E8AA3D" />
+    </Style>
+
+    <Style Selector="TextBlock.mono">
+      <Setter Property="FontFamily" Value="Cascadia Mono, Consolas, monospace" />
+      <Setter Property="Foreground" Value="#F3ECE1" />
+    </Style>
+
+    <Style Selector="TextBlock.muted">
+      <Setter Property="Foreground" Value="#A89E92" />
+      <Setter Property="LineHeight" Value="21" />
+    </Style>
+
+    <!-- Double-Bezel Outer Shell -->
+    <Style Selector="Border.bezel-outer">
+      <Setter Property="Background" Value="#CC221D26" />
+      <Setter Property="BorderBrush" Value="#38E8AA3D" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="22" />
+      <Setter Property="Padding" Value="6" />
+      <Setter Property="BoxShadow" Value="0 18 44 0 #9908060A" />
+    </Style>
+
+    <!-- Double-Bezel Machined Inner Core -->
+    <Style Selector="Border.bezel-inner">
+      <Setter Property="Background" Value="#EB16131A" />
+      <Setter Property="BorderBrush" Value="#26F3ECE1" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="16" />
+      <Setter Property="Padding" Value="20" />
+    </Style>
+
+    <!-- Compact HUD Bezel -->
+    <Style Selector="Border.hud-bezel-outer">
+      <Setter Property="Background" Value="#BA221D26" />
+      <Setter Property="BorderBrush" Value="#48E8AA3D" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="18" />
+      <Setter Property="Padding" Value="4" />
+      <Setter Property="BoxShadow" Value="0 12 28 0 #8808060A" />
+    </Style>
+
+    <Style Selector="Border.hud-bezel-inner">
+      <Setter Property="Background" Value="#E6141118" />
+      <Setter Property="BorderBrush" Value="#1EF3ECE1" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="14" />
+      <Setter Property="Padding" Value="14,10" />
+    </Style>
+
+    <!-- Floating Island Nav Shell -->
+    <Style Selector="Border.island-nav">
+      <Setter Property="Background" Value="#DC18141D" />
+      <Setter Property="BorderBrush" Value="#40E8AA3D" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="999" />
+      <Setter Property="Padding" Value="8,6" />
+      <Setter Property="BoxShadow" Value="0 14 36 0 #9907050A" />
+    </Style>
+
+    <!-- Primary Pill CTA (Wayang Gold) -->
+    <Style Selector="Button.cta-primary">
+      <Setter Property="Background" Value="#E8AA3D" />
+      <Setter Property="Foreground" Value="#141118" />
+      <Setter Property="FontFamily" Value="Bahnschrift, Segoe UI, sans-serif" />
+      <Setter Property="FontWeight" Value="Bold" />
+      <Setter Property="FontSize" Value="14" />
+      <Setter Property="CornerRadius" Value="999" />
+      <Setter Property="Padding" Value="22,11,10,11" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="RenderTransform" Value="scale(1)" />
+      <Setter Property="Transitions">
+        <Transitions>
+          <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.22" Easing="CubicEaseOut" />
+          <BrushTransition Property="Background" Duration="0:0:0.22" />
+        </Transitions>
+      </Setter>
+    </Style>
+    <Style Selector="Button.cta-primary:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#F4BE58" />
+    </Style>
+    <Style Selector="Button.cta-primary:pressed">
+      <Setter Property="RenderTransform" Value="scale(0.97)" />
+    </Style>
+
+    <!-- Secondary Pill CTA (Machined Obsidian) -->
+    <Style Selector="Button.cta-secondary">
+      <Setter Property="Background" Value="#D61E1924" />
+      <Setter Property="Foreground" Value="#F3ECE1" />
+      <Setter Property="BorderBrush" Value="#48E8AA3D" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="FontFamily" Value="Bahnschrift, Segoe UI, sans-serif" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="CornerRadius" Value="999" />
+      <Setter Property="Padding" Value="18,10" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="RenderTransform" Value="scale(1)" />
+      <Setter Property="Transitions">
+        <Transitions>
+          <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.2" Easing="CubicEaseOut" />
+        </Transitions>
+      </Setter>
+    </Style>
+    <Style Selector="Button.cta-secondary:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#EA2C2434" />
+      <Setter Property="BorderBrush" Value="#E8AA3D" />
+    </Style>
+    <Style Selector="Button.cta-secondary:pressed">
+      <Setter Property="RenderTransform" Value="scale(0.97)" />
+    </Style>
+
+    <!-- Floating Island Nav Pill Button -->
+    <Style Selector="Button.nav-pill">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="#C7BEB2" />
+      <Setter Property="FontFamily" Value="Bahnschrift, Segoe UI, sans-serif" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="FontSize" Value="12.5" />
+      <Setter Property="CornerRadius" Value="999" />
+      <Setter Property="Padding" Value="14,7" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Cursor" Value="Hand" />
+    </Style>
+    <Style Selector="Button.nav-pill:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#26E8AA3D" />
+      <Setter Property="Foreground" Value="#F3ECE1" />
+    </Style>
+    <Style Selector="Button.nav-pill.active">
+      <Setter Property="Background" Value="#E8AA3D" />
+      <Setter Property="Foreground" Value="#141118" />
+    </Style>
+
+    <!-- Crimson Danger / Nekat CTA -->
+    <Style Selector="Button.cta-crimson">
+      <Setter Property="Background" Value="#D63E3A" />
+      <Setter Property="Foreground" Value="#F3ECE1" />
+      <Setter Property="FontFamily" Value="Bahnschrift, Segoe UI, sans-serif" />
+      <Setter Property="FontWeight" Value="Bold" />
+      <Setter Property="CornerRadius" Value="999" />
+      <Setter Property="Padding" Value="18,10" />
+      <Setter Property="Cursor" Value="Hand" />
+    </Style>
+    <Style Selector="Button.cta-crimson:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#E8534F" />
+    </Style>
+
+    <!-- Eyebrow Pill Tag -->
+    <Style Selector="Border.pill-tag">
+      <Setter Property="Background" Value="#24E8AA3D" />
+      <Setter Property="BorderBrush" Value="#55E8AA3D" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="999" />
+      <Setter Property="Padding" Value="11,4" />
+    </Style>
+
+    <!-- Card Selector Button -->
+    <Style Selector="Button.card-tile">
+      <Setter Property="Background" Value="#D81B1721" />
+      <Setter Property="BorderBrush" Value="#2CE8AA3D" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="14" />
+      <Setter Property="Padding" Value="14,12" />
+      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+      <Setter Property="Cursor" Value="Hand" />
+    </Style>
+    <Style Selector="Button.card-tile:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#EC282230" />
+      <Setter Property="BorderBrush" Value="#99E8AA3D" />
+    </Style>
+    <Style Selector="Button.card-tile.selected">
+      <Setter Property="Background" Value="#EE2C2420" />
+      <Setter Property="BorderBrush" Value="#E8AA3D" />
+      <Setter Property="BorderThickness" Value="2" />
+    </Style>
+  </Application.Styles>
+</Application>

@@ -1,0 +1,12 @@
+{
+  "floor": 48,
+  "edge_px": 2,
+  "pixels": 1572864,
+  "faint_fraction_before": 0.05173619588216146,
+  "faint_fraction_after": 0.015490214029947916,
+  "haze_fraction_before": 0.03624598185221354,
+  "haze_fraction_after": 0.0,
+  "cleared_pixels": 57010,
+  "changed_solid_pixels": 0,
+  "changed_edge_pixels": 0
+}
